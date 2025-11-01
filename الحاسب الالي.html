@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التواصل لمجتمع الصم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* التنسيقات العامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* رأس الصفحة */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            background: white;
+            color: var(--primary);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .logo p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* قسم البطل */
+        .hero {
+            background: linear-gradient(rgba(118, 136, 218, 0.8), rgba(58, 12, 163, 0.9)), url('https://wfd2027uae.ae/wp-content/uploads/2025/09/wfd-main-banner.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* قسم الميزات */
+        .features {
+            background-color: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            border-top: 5px solid var(--accent);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+            background: rgba(67, 97, 238, 0.1);
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+        
+        .feature-card p {
+            color: #555;
+        }
+        
+        /* قسم أدوات التواصل */
+        .communication-tools {
+            background-color: #f0f4ff;
+        }
+        
+        .tools-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .tool {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .tool h3 {
+            margin-bottom: 20px;
+            color: var(--secondary);
+            text-align: center;
+            font-size: 1.6rem;
+        }
+        
+        .tool-content {
+            margin-top: 20px;
+        }
+        
+        textarea, input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5ee;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            margin-bottom: 15px;
+            resize: vertical;
+        }
+        
+        textarea:focus, input:focus, select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .tool-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .result-box {
+            margin-top: 20px;
+            min-height: 150px;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px dashed #ddd;
+        }
+        
+        .sign-display {
+            font-size: 4rem;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        /* قسم قاموس لغة الإشارة */
+        .dictionary {
+            background-color: white;
+        }
+        
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+        
+        .search-box input {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            margin-bottom: 0;
+        }
+        
+        .search-box button {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        
+        .signs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .sign-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .sign-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .sign-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+        }
+        
+        .sign-info {
+            padding: 20px;
+        }
+        
+        .sign-info h4 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+            font-size: 1.3rem;
+        }
+        
+        .sign-info p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        /* قسم الموارد */
+        .resources {
+            background-color: #f0f4ff;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+        
+        .resource-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .resource-info {
+            padding: 25px;
+        }
+        
+        .resource-info h3 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .resource-info p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background: linear-gradient(135deg, var(--secondary), #2a0a7a);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-right: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 992px) {
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .feature-card, .tool {
+                padding: 25px 20px;
+            }
+            
+            .tool-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-hands"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>منصة الصم</h1>
+                    <p>نحو عالم أكثر شمولية</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#features">المميزات</a></li>
+                    <li><a href="#tools">أدوات التواصل</a></li>
+                    <li><a href="#dictionary">قاموس الإشارة</a></li>
+                    <li><a href="#resources">الموارد</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h2>نحو عالم أكثر شمولية للصم</h2>
+            <p>منصة متكاملة تهدف إلى تسهيل التواصل وتبادل المعرفة بين مجتمع الصم والمجتمع الأوسع، من خلال أدوات مبتكرة وموارد تعليمية متاحة للجميع</p>
+            <div class="hero-buttons">
+                <a href="#tools" class="btn">ابدأ الرحلة</a>
+                <a href="#features" class="btn btn-secondary">اعرف المزيد</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الميزات -->
+    <section class="section features" id="features">
+        <div class="container">
+            <h2 class="section-title">مميزات المنصة</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>تعلم لغة الإشارة</h3>
+                    <p>دروس تفاعلية لتعلم لغة الإشارة العربية خطوة بخطوة، مع تمارين عملية واختبارات تقييمية</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>ترجمة فورية</h3>
+                    <p>أداة لترجمة النص إلى لغة الإشارة والعكس، مع دعم للترجمة الفورية في المحادثات المباشرة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>مصادر تعليمية</h3>
+                    <p>مكان للتواصل وتبادل الخبرات بين أفراد المجتمع، مع مجموعات نقاشية وفعاليات افتراضية</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم أدوات التواصل -->
+    <section class="section communication-tools" id="tools">
+        <div class="container">
+            <h2 class="section-title">أدوات التواصل</h2>
+            <div class="tools-container">
+                <!-- <div class="tool">
+                    <h3>مترجم النص إلى إشارة</h3>
+                    <p>أدخل النص لتحويله إلى لغة الإشارة المرئية</p>
+                    <textarea id="textInput" placeholder="اكتب النص هنا..." rows="4"></textarea>
+                    <div class="tool-buttons">
+                        <button class="btn" onclick="translateText()">ترجمة النص</button>
+                        <button class="btn btn-secondary" onclick="clearText()">مسح</button>
+                    </div>
+                    <div class="result-box" id="translationResult">
+                        <p>ستظهر الترجمة هنا...</p>
+                    </div>
+                </div> -->
+                <div class="tool">
+                    <h3>مولد الإشارات</h3>
+                    <p>اختر كلمة لعرض إشارتها المرئية</p>
+                    <select id="wordSelect">
+                        <option value="مرحبا">مرحبا</option>
+                        <option value="شكرا">شكرا</option>
+                        <option value="مساعدة">مساعدة</option>
+                        <option value="حب">حب</option>
+                        <option value="سلام">سلام</option>
+                        <option value="أسرة">أسرة</option>
+                        <option value="صداقة">صداقة</option>
+                        <option value="تعلم">تعلم</option>
+                    </select>
+                    <div class="tool-buttons">
+                        <button class="btn" onclick="showSign()">عرض الإشارة</button>
+                    </div>
+                    <div class="result-box">
+                        <div id="signDisplay" class="sign-display">👋</div>
+                        <p id="signDescription">إشارة "مرحبا": حركة اليد من الجبهة إلى الأمام مع ابتسامة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم قاموس لغة الإشارة -->
+    <section class="section dictionary" id="dictionary">
+        <div class="container">
+            <h2 class="section-title">قاموس لغة الإشارة</h2>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث عن كلمة في القاموس...">
+                <button class="btn" onclick="searchDictionary()">بحث</button>
+            </div>
+            <div class="signs-grid" id="signsContainer">
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الموارد -->
+    <section class="section resources" id="resources">
+        <div class="container">
+            <h2 class="section-title">موارد تعليمية</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-image" style="background-color: #4e54c8;"></div>
+                    <div class="resource-info">
+                        <h3>دورة لغة الإشارة للمبتدئين</h3>
+                        <p>دورة شاملة لتعلم الأساسيات مع فيديوهات توضيحية وتمارين تفاعلية</p>
+                        <a href="PDF/الحاسب الالي/Sign Language.pdf" class="btn">ابدأ التعلم</a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-image" style="background-color: #3a0ca3;"></div>
+                    <div class="resource-info">
+                        <h3>مكتبة رموز الإشارة</h3>
+                        <p>مجموعة شاملة من رموز وإشارات لغة الإشارة العربية مع شرح مفصل</p>
+                        <a href="PDF/الحاسب الالي/" class="btn">استعرض المكتبة</a>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-image" style="background-color: #4361ee;"></div>
+                    <div class="resource-info">
+                        <h3>منتدى المجتمع</h3>
+                        <p>مكان للتواصل وتبادل الخبرات مع أعضاء المجتمع والخبراء</p>
+                        <a href="PDF/الحاسب الالي/oer_guide.pdf" class="btn">انضم إلينا</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>منصة الصم</h3>
+                    <p>نسعى لخلق عالم أكثر شمولية للجميع، حيث يتمكن مجتمع الصم من التواصل بفعالية والمشاركة الكاملة في المجتمع.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#tools">أدوات التواصل</a></li>
+                        <li><a href="#dictionary">قاموس الإشارة</a></li>
+                        <li><a href="#resources">الموارد</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>اتصل بنا</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</li>
+                        <li><i class="fas fa-phone"></i> +966 500 000 000</li>
+                        <li><i class="fas fa-envelope"></i> info@deafplatform.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 منصة الصم. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات قاموس الإشارات
+        const signsDictionary = [
+            { word: "مرحبا", meaning: "ترحيب", emoji: "👋", description: "حركة اليد من الجبهة إلى الأمام مع ابتسامة" },
+            { word: "شكرا", meaning: "تقدير", emoji: "🙏", description: "ضم اليدين معًا أمام الصدر مع إمالة الرأس قليلاً" },
+            { word: "مساعدة", meaning: "دعم", emoji: "🤝", description: "اليدان متشابكتان مع حركة خفيفة للأعلى والأسفل" },
+            { word: "حب", meaning: "عاطفة", emoji: "❤️", description: "تشكيل القلب باليدين فوق الصدر" },
+            { word: "سلام", meaning: "أمان", emoji: "✌️", description: "رفع إصبعي السلام مع تحريك اليد من جانب إلى آخر" },
+            { word: "أسرة", meaning: "قرابة", emoji: "👨‍👩‍👧‍👦", description: "تشبيك الأصابع مع تحريك اليدين بشكل دائري" },
+            { word: "صداقة", meaning: "رفقة", emoji: "👫", description: "تشابك الأصابع الخنصر مع شخص آخر" },
+            { word: "تعلم", meaning: "معرفة", emoji: "📚", description: "فتح راحة اليد كما لو كانت كتابًا مع حركة العينين" },
+            { word: "عمل", meaning: "وظيفة", emoji: "💼", description: "نقر الجبهة بالإصبع ثم تشكيل شكل المربع باليدين" },
+            { word: "منزل", meaning: "مسكن", emoji: "🏠", description: "تشكيل سقف المنزل بضم أطراف الأصابع" },
+            { word: "طعام", meaning: "غذاء", emoji: "🍎", description: "تقريب الأصابع من الفم كما لو كان الشخص يأكل" },
+            { word: "ماء", meaning: "شراب", emoji: "💧", description: "رفع اليد إلى الفم كما لو كان الشخص يشرب" }
+        ];
+
+        // عرض قاموس الإشارات
+        function displaySigns(signs) {
+            const container = document.getElementById('signsContainer');
+            container.innerHTML = '';
+            
+            signs.forEach(sign => {
+                const signCard = document.createElement('div');
+                signCard.className = 'sign-card';
+                signCard.innerHTML = `
+                    <div class="sign-image">${sign.emoji}</div>
+                    <div class="sign-info">
+                        <h4>${sign.word}</h4>
+                        <p><strong>المعنى:</strong> ${sign.meaning}</p>
+                        <p><strong>الوصف:</strong> ${sign.description}</p>
+                    </div>
+                `;
+                container.appendChild(signCard);
+            });
+        }
+
+        // البحث في القاموس
+        function searchDictionary() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filteredSigns = signsDictionary.filter(sign => 
+                sign.word.toLowerCase().includes(searchTerm) || 
+                sign.meaning.toLowerCase().includes(searchTerm)
+            );
+            displaySigns(filteredSigns);
+        }
+
+        // ترجمة النص (محاكاة)
+        function translateText() {
+            const text = document.getElementById('textInput').value;
+            const resultDiv = document.getElementById('translationResult');
+            
+            if (text.trim() === '') {
+                resultDiv.innerHTML = '<p style="color: red; text-align: center;">يرجى إدخال نص للترجمة</p>';
+                return;
+            }
+            
+            // محاكاة للترجمة
+            const words = text.split(' ');
+            let translatedEmojis = '';
+            
+            words.forEach(word => {
+                const sign = signsDictionary.find(s => s.word === word);
+                if (sign) {
+                    translatedEmojis += sign.emoji + ' ';
+                } else {
+                    translatedEmojis += '❓ ';
+                }
+            });
+            
+            resultDiv.innerHTML = `
+                <p><strong>النص المدخل:</strong> ${text}</p>
+                <p><strong>الترجمة إلى لغة الإشارة:</strong></p>
+                <div style="font-size: 2rem; text-align: center; margin: 15px 0; line-height: 1.8;">${translatedEmojis}</div>
+                <p style="text-align: center; color: #666;">استخدم القاموس لمعرفة معنى كل إشارة</p>
+            `;
+        }
+
+        // مسح النص
+        function clearText() {
+            document.getElementById('textInput').value = '';
+            document.getElementById('translationResult').innerHTML = '<p>ستظهر الترجمة هنا...</p>';
+        }
+
+        // عرض الإشارة المحددة
+        function showSign() {
+            const word = document.getElementById('wordSelect').value;
+            const displayDiv = document.getElementById('signDisplay');
+            const descriptionDiv = document.getElementById('signDescription');
+            
+            const sign = signsDictionary.find(s => s.word === word);
+            if (sign) {
+                displayDiv.innerHTML = sign.emoji;
+                descriptionDiv.innerHTML = `إشارة "${sign.word}": ${sign.description}`;
+            }
+        }
+
+        // تفعيل البحث أثناء الكتابة
+        document.getElementById('searchInput').addEventListener('input', searchDictionary);
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            displaySigns(signsDictionary);
+            
+            // تفعيل القائمة المتنقلة
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const nav = document.querySelector('nav ul');
+            
+            mobileMenu.addEventListener('click', function() {
+                nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // إغلاق القائمة عند النقر على رابط
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        nav.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

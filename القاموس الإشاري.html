@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قاموس الإشارة التفاعلي - تعلم لغة الإشارة العربية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* التنسيقات العامة */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a0ca3;
+            --primary-light: #4895ef;
+            --secondary: #f72585;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --success: #4bb543;
+            --warning: #ffcc00;
+            --danger: #dc3545;
+            --transition: all 0.3s ease;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --radius: 12px;
+            --radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.8rem;
+            color: var(--primary-dark);
+            position: relative;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 120px;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .btn:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-accent {
+            background: var(--secondary);
+        }
+
+        .btn-accent:hover {
+            background: #e11574;
+        }
+
+        .btn-large {
+            padding: 18px 40px;
+            font-size: 1.2rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-30 {
+            margin-bottom: 30px;
+        }
+
+        .mb-50 {
+            margin-bottom: 50px;
+        }
+
+        .mt-50 {
+            margin-top: 50px;
+        }
+
+        /* رأس الصفحة */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--dark);
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: var(--primary-dark);
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 8px 0;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        /* قسم البطل */
+        .hero {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.9), rgba(58, 12, 163, 0.9)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 200px 0 150px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 80px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .stat-text {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* قسم المميزات */
+        .features {
+            background-color: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 50px 35px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border-top: 6px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to left, var(--primary), var(--secondary));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* قسم القاموس */
+        .dictionary {
+            background: linear-gradient(to bottom, #f0f4ff, #ffffff);
+        }
+
+        .dictionary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 16px 25px;
+            border: 2px solid #e1e5ee;
+            border-radius: 50px 0 0 50px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border-left: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .search-box button {
+            border-radius: 0 50px 50px 0;
+            padding: 0 30px;
+            border-right: none;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 25px;
+            background: white;
+            border: 2px solid #e1e5ee;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .signs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .sign-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #f0f0f0;
+            position: relative;
+        }
+
+        .sign-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .sign-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sign-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .sign-info {
+            padding: 25px;
+        }
+
+        .sign-info h4 {
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .sign-info p {
+            color: var(--gray);
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .sign-category {
+            display: inline-block;
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .sign-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .sign-btn {
+            flex: 1;
+            padding: 10px;
+            background: #f8f9fa;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .sign-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .load-more {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        /* قسم الأدوات */
+        .tools {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tools::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .tools .section-title {
+            color: white;
+        }
+
+        .tools .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .tools-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tool {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .tool h3 {
+            margin-bottom: 25px;
+            color: white;
+            font-size: 1.8rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .tool-content {
+            margin-top: 20px;
+        }
+
+        textarea, input, select {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            margin-bottom: 20px;
+            resize: vertical;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        textarea::placeholder, input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        textarea:focus, input:focus, select:focus {
+            border-color: var(--accent);
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .tool-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .result-box {
+            margin-top: 25px;
+            min-height: 180px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .sign-display {
+            font-size: 5rem;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--accent);
+        }
+
+        .quiz-option.correct {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .quiz-option.incorrect {
+            background: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .quiz-result {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* قسم المدونة */
+        .blog {
+            background-color: white;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .blog-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .blog-category {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .blog-content {
+            padding: 30px;
+        }
+
+        .blog-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .blog-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 20px;
+        }
+
+        /* قسم الاتصال */
+        .contact {
+            background: linear-gradient(to bottom, #f0f4ff, #e6eeff);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            flex-shrink: 0;
+        }
+
+        .contact-text h4 {
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+        }
+
+        .contact-text p {
+            color: var(--gray);
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e1e5ee;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        /* تذييل الصفحة */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), #2a0a7a);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-right: 5px;
+        }
+
+        .footer-links a i {
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 1200px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 3rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .section {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .tools-container {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background: white;
+                width: 100%;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow-lg);
+                border-radius: 0 0 15px 15px;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .nav-buttons {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                padding: 150px 0 100px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-stats {
+                gap: 30px;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .features-grid, .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dictionary-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-box {
+                max-width: 100%;
+            }
+            
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .feature-card, .tool, .contact-card, .contact-form, .blog-content {
+                padding: 30px 20px;
+            }
+            
+            .tool-buttons {
+                flex-direction: column;
+            }
+            
+            .signs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-hands"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>قاموس الإشارة</h1>
+                    <p>التفاعلي - تعلم لغة الإشارة العربية</p>
+                </div>
+            </div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#features">المميزات</a></li>
+                    <li><a href="#dictionary">القاموس</a></li>
+                    <li><a href="#tools">الأدوات</a></li>
+                    <li><a href="#blog">المدونة</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            <div class="nav-buttons">
+                <a href="#dictionary" class="btn btn-secondary">ابدأ التعلم</a>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h2>اكتشف عالم لغة الإشارة العربية بطريقة تفاعلية</h2>
+            <p>منصة شاملة لتعلم لغة الإشارة العربية بسهولة وسلاسة، مع أدوات تفاعلية وقاموس مرئي يضم مئات الكلمات والعبارات الشائعة</p>
+            <div class="hero-buttons">
+                <a href="#dictionary" class="btn btn-large">استعرض القاموس</a>
+                <a href="#tools" class="btn btn-secondary btn-large">جرب الأدوات</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">750+</div>
+                    <div class="stat-text">كلمة وإشارة</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-text">فئة مواضيعية</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">15,000+</div>
+                    <div class="stat-text">متعلم نشط</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section class="section features" id="features">
+        <div class="container">
+            <h2 class="section-title">مميزات المنصة</h2>
+            <p class="section-subtitle">تم تصميم منصتنا لتقديم أفضل تجربة تعلم للغة الإشارة العربية، مع مجموعة واسعة من المميزات التفاعلية</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>قاموس مرئي تفاعلي</h3>
+                    <p>استعرض مئات الكلمات والعبارات مصنفة في فئات مواضيعية مع عرض مرئي للإشارات وشرح مفصل لكل إشارة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>تعلم بالألعاب</h3>
+                    <p>اختبر معرفتك بلغة الإشارة من خلال ألعاب تفاعلية مسلية تساعد على ترسيخ المعلومات وتحسين الاستيعاب</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h3>محاكاة الإشارات</h3>
+                    <p>استخدم أداة المحاكاة لرؤية كيفية أداء الإشارات خطوة بخطوة مع إمكانية تكرار المشاهدة حسب الحاجة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>دروس فيديو</h3>
+                    <p>شاهد دروس فيديو تعليمية يقدمها خبراء في لغة الإشارة تغطي مواضيع متنوعة من المستوى المبتدئ إلى المتقدم</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>تصميم متجاوب</h3>
+                    <p>تمتع بتجربة استخدام سلسة على جميع الأجهزة من الهواتف الذكية والأجهزة اللوحية إلى أجهزة الكمبيوتر</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>تتبع التقدم</h3>
+                    <p>تابع تقدمك في تعلم لغة الإشارة مع إحصائيات مفصلة عن الكلمات التي تعلمتها ومستوى إتقانك لكل فئة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم القاموس -->
+    <section class="section dictionary" id="dictionary">
+        <div class="container">
+            <h2 class="section-title">القاموس التفاعلي</h2>
+            <p class="section-subtitle">استعرض وتعلم مئات الكلمات والعبارات بلغة الإشارة العربية مصنفة في فئات مواضيعية مختلفة</p>
+            
+            <div class="dictionary-header">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="ابحث عن كلمة أو عبارة...">
+                    <button class="btn" onclick="searchDictionary()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="filter-buttons" id="filterButtons">
+                    <!-- سيتم ملؤها بواسطة JavaScript -->
+                </div>
+            </div>
+            
+            <div class="signs-grid" id="signsContainer">
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+            
+            <div class="load-more">
+                <button class="btn btn-large" onclick="loadMoreSigns()">عرض المزيد</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأدوات -->
+    <section class="section tools" id="tools">
+        <div class="container">
+            <h2 class="section-title">الأدوات التفاعلية</h2>
+            <p class="section-subtitle">استخدم أدواتنا التفاعلية لتحسين مهاراتك في لغة الإشارة واختبار معرفتك</p>
+            
+            <div class="tools-container">
+                <div class="tool">
+                    <h3>مترجم النص إلى إشارة</h3>
+                    <p>أدخل النص لتحويله إلى لغة الإشارة المرئية</p>
+                    <textarea id="textInput" placeholder="اكتب النص هنا..." rows="4"></textarea>
+                    <div class="tool-buttons">
+                        <button class="btn" onclick="translateText()">ترجمة النص</button>
+                        <button class="btn btn-secondary" onclick="clearText()">مسح</button>
+                    </div>
+                    <div class="result-box" id="translationResult">
+                        <p>ستظهر الترجمة هنا...</p>
+                    </div>
+                </div>
+                
+                <div class="tool">
+                    <h3>مولد الإشارات</h3>
+                    <p>اختر كلمة لعرض إشارتها المرئية</p>
+                    <select id="wordSelect">
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </select>
+                    <div class="tool-buttons">
+                        <button class="btn" onclick="showSign()">عرض الإشارة</button>
+                    </div>
+                    <div class="result-box">
+                        <div id="signDisplay" class="sign-display">👋</div>
+                        <p id="signDescription">إشارة "مرحبا": حركة اليد من الجبهة إلى الأمام مع ابتسامة</p>
+                    </div>
+                </div>
+                
+                <div class="tool">
+                    <h3>اختبار الإشارات</h3>
+                    <p>اختبر معرفتك بلغة الإشارة من خلال هذا الاختبار التفاعلي</p>
+                    <div class="quiz-container" id="quizContainer">
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المدونة -->
+    <section class="section blog" id="blog">
+        <div class="container">
+            <h2 class="section-title">مدونة لغة الإشارة</h2>
+            <p class="section-subtitle">اقرأ أحدث المقالات والنصائح حول تعلم لغة الإشارة والتواصل مع مجتمع الصم</p>
+            
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image" style="background-color: #4e54c8;"></div>
+                    <div class="blog-content">
+                        <div class="blog-category">تعليمي</div>
+                        <h3>10 نصائح لتعلم لغة الإشارة بفعالية</h3>
+                        <p>اكتشف أفضل الاستراتيجيات والأساليب لتعلم لغة الإشارة بشكل أسرع والاحتفاظ بالمعلومات لفترة أطول</p>
+                        <div class="blog-meta">
+                            <span>15 مايو 2023</span>
+                            <span>10 دقائق قراءة</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image" style="background-color: #3a0ca3;"></div>
+                    <div class="blog-content">
+                        <div class="blog-category">ثقافة</div>
+                        <h3>تاريخ لغة الإشارة العربية وتطورها</h3>
+                        <p>تعرف على الجذور التاريخية للغة الإشارة العربية وكيف تطورت عبر الزمن لتصبح ما هي عليه اليوم</p>
+                        <div class="blog-meta">
+                            <span>2 أبريل 2023</span>
+                            <span>8 دقائق قراءة</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-image" style="background-color: #4361ee;"></div>
+                    <div class="blog-content">
+                        <div class="blog-category">تكنولوجيا</div>
+                        <h3>أفضل التطبيقات لتعلم لغة الإشارة</h3>
+                        <p>استعرض معنا مجموعة من أفضل التطبيقات والمنصات الرقمية التي تساعدك في رحلة تعلم لغة الإشارة</p>
+                        <div class="blog-meta">
+                            <span>20 مارس 2023</span>
+                            <span>12 دقيقة قراءة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاتصال -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">اتصل بنا</h2>
+            <p class="section-subtitle">نحن هنا لمساعدتك! لا تتردد في التواصل معنا لأي استفسار أو ملاحظة</p>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>عنواننا</h4>
+                            <p>الرياض، المملكة العربية السعودية</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>هاتفنا</h4>
+                            <p>+966 500 000 000</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>بريدنا الإلكتروني</h4>
+                            <p>info@signlanguage.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>ساعات العمل</h4>
+                            <p>الأحد - الخميس: 8 صباحًا - 6 مساءً</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">الموضوع</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-large">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>عن المنصة</h3>
+                    <p>منصة شاملة لتعلم لغة الإشارة العربية بطريقة تفاعلية ومرئية، تهدف إلى تسهيل التواصل بين مجتمع الصم والمجتمع الأوسع.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="#features"><i class="fas fa-chevron-left"></i> المميزات</a></li>
+                        <li><a href="#dictionary"><i class="fas fa-chevron-left"></i> القاموس</a></li>
+                        <li><a href="#tools"><i class="fas fa-chevron-left"></i> الأدوات</a></li>
+                        <li><a href="#blog"><i class="fas fa-chevron-left"></i> المدونة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>الموارد</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> دروس للمبتدئين</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> قاموس متقدم</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> اختبارات تفاعلية</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> منتدى المجتمع</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>الاشتراك في النشرة</h3>
+                    <p>اشترك في نشرتنا البريدية لتلقي آخر التحديثات والموارد الجديدة.</p>
+                    <div class="search-box">
+                        <input type="email" placeholder="بريدك الإلكتروني">
+                        <button class="btn">اشتراك</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 قاموس الإشارة التفاعلي. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات شاملة للقاموس
+        const signsDictionary = [
+            // التحيات والتعارف
+            { word: "مرحبا", meaning: "ترحيب", emoji: "👋", description: "حركة اليد من الجبهة إلى الأمام مع ابتسامة", category: "التحيات والتعارف" },
+            { word: "صباح الخير", meaning: "تحية الصباح", emoji: "🌅", description: "رفع اليدين كما لو كانت تشرق الشمس مع ابتسامة", category: "التحيات والتعارف" },
+            { word: "مساء الخير", meaning: "تحية المساء", emoji: "🌇", description: "تحريك اليدين بشكل هلال مع ابتسامة لطيفة", category: "التحيات والتعارف" },
+            { word: "مع السلامة", meaning: "وداع", emoji: "👋", description: "تحريك اليد بحركة تموجية للأمام", category: "التحيات والتعارف" },
+            { word: "إلى اللقاء", meaning: "وداع", emoji: "🙏", description: "ضم اليدين معًا ثم فتحهما بحركة بطيئة", category: "التحيات والتعارف" },
+            { word: "شكرا", meaning: "تقدير", emoji: "🙏", description: "ضم اليدين معًا أمام الصدر مع إمالة الرأس قليلاً", category: "التحيات والتعارف" },
+            { word: "عفوا", meaning: "رد على الشكر", emoji: "🤲", description: "فتح راحة اليد للأعلى مع تحريكها قليلاً", category: "التحيات والتعارف" },
+            { word: "من فضلك", meaning: "طلب بأدب", emoji: "🤲", description: "وضع راحة اليد على الصدر مع انحناءة بسيطة", category: "التحيات والتعارف" },
+            
+            // الأسرة والعلاقات
+            { word: "أم", meaning: "والدة", emoji: "👩", description: "فتح راحة اليد ووضع الإبهام على الذقن", category: "الأسرة والعلاقات" },
+            { word: "أب", meaning: "والد", emoji: "👨", description: "فتح راحة اليد ووضع الإبهام على الجبهة", category: "الأسرة والعلاقات" },
+            { word: "أخ", meaning: "شقيق", emoji: "👦", description: "تشبيك السبابتين مع تحريكهما للأمام", category: "الأسرة والعلاقات" },
+            { word: "أخت", meaning: "شقيقة", emoji: "👧", description: "لمس الخد بالقرب من الشفة بظهر اليد", category: "الأسرة والعلاقات" },
+            { word: "ابن", meaning: "ولد", emoji: "👶", description: "تحريك اليد كما لو كنت تهز طفلاً", category: "الأسرة والعلاقات" },
+            { word: "بنت", meaning: "طفلة", emoji: "👧", description: "تمرير اليد على الخد كما لو كنت تربت على خد طفلة", category: "الأسرة والعلاقات" },
+            { word: "جد", meaning: "جد", emoji: "👴", description: "تشكيل قبضة ووضع الإبهام على الذقن مع تحريكه", category: "الأسرة والعلاقات" },
+            { word: "جدة", meaning: "جدة", emoji: "👵", description: "تشكيل قبضة ووضع الإبهام على الذقن مع تحريكه بطريقة أنثوية", category: "الأسرة والعلاقات" },
+            { word: "زوج", meaning: "شريك الحياة", emoji: "💑", description: "تشابك الخنصرين مع بعضهما البعض", category: "الأسرة والعلاقات" },
+            { word: "زوجة", meaning: "شريكة الحياة", emoji: "💑", description: "تشابك الخنصرين مع بعضهما البعض مع حركة أنثوية", category: "الأسرة والعلاقات" },
+            { word: "صديق", meaning: "رفيق", emoji: "👬", description: "تشابك السبابتين مع تحريكهما للأمام والخلف", category: "الأسرة والعلاقات" },
+            
+            // المشاعر والأحاسيس
+            { word: "حب", meaning: "عاطفة", emoji: "❤️", description: "تشكيل القلب باليدين فوق الصدر", category: "المشاعر والأحاسيس" },
+            { word: "سعادة", meaning: "فرح", emoji: "😊", description: "رفع زوايا الفم بالإصبعين مع ابتسامة", category: "المشاعر والأحاسيس" },
+            { word: "حزن", meaning: "أسى", emoji: "😢", description: "تحريك الإصبع بشكل منحني تحت العين كما لو كانت دمعة", category: "المشاعر والأحاسيس" },
+            { word: "غضب", meaning: "انفعال", emoji: "😠", description: "تشكيل قبضة واهتزازها قليلاً", category: "المشاعر والأحاسيس" },
+            { word: "خوف", meaning: "رهبة", emoji: "😨", description: "وضع اليدين على الخدين مع تفتيح العينين", category: "المشاعر والأحاسيس" },
+            { word: "مفاجأة", meaning: "دهشة", emoji: "😲", description: "فتح الفم والعينين بشكل مبالغ مع وضع اليدين على الخدين", category: "المشاعر والأحاسيس" },
+            { word: "ضحك", meaning: "مرح", emoji: "😄", description: "وضع اليد على البطن والاهتزاز كما لو كنت تضحك", category: "المشاعر والأحاسيس" },
+            { word: "ابتسامة", meaning: "بشاشة", emoji: "😊", description: "تحريك السبابة على زوايا الفم للأعلى", category: "المشاعر والأحاسيس" },
+            
+            // الألوان
+            { word: "أحمر", meaning: "لون", emoji: "🔴", description: "تمرير الشفة السفلية بالإصبع", category: "الألوان" },
+            { word: "أزرق", meaning: "لون", emoji: "🔵", description: "النفخ في راحة اليد المفتوحة", category: "الألوان" },
+            { word: "أخضر", meaning: "لون", emoji: "🟢", description: "تحريك اليد كما لو كنت تهز ورقة شجر", category: "الألوان" },
+            { word: "أصفر", meaning: "لون", emoji: "🟡", description: "تقليد شكل الموز باليدين", category: "الألوان" },
+            { word: "برتقالي", meaning: "لون", emoji: "🟠", description: "عصر اليد كما لو كنت تعصر برتقالة", category: "الألوان" },
+            { word: "بنفسجي", meaning: "لون", emoji: "🟣", description: "هز الإصبع الصغير أمام الأنف", category: "الألوان" },
+            { word: "أسود", meaning: "لون", emoji: "⚫", description: "تمرير الإصبع على الحاجب", category: "الألوان" },
+            { word: "أبيض", meaning: "لون", emoji: "⚪", description: "فتح راحة اليد وتمرير الإصبع الآخر عليها", category: "الألوان" },
+            
+            // الطعام والشراب
+            { word: "طعام", meaning: "غذاء", emoji: "🍎", description: "تقريب الأصابع من الفم كما لو كان الشخص يأكل", category: "الطعام والشراب" },
+            { word: "ماء", meaning: "شراب", emoji: "💧", description: "رفع اليد إلى الفم كما لو كان الشخص يشرب", category: "الطعام والشراب" },
+            { word: "خبز", meaning: "غذاء", emoji: "🍞", description: "تقليد حركة تقطيع الخبز باليد", category: "الطعام والشراب" },
+            { word: "لحم", meaning: "غذاء", emoji: "🍖", description: "سحب الجلد على الذراع بالإصبعين", category: "الطعام والشراب" },
+            { word: "خضار", meaning: "غذاء", emoji: "🥦", description: "تقليد شكل الخضار باليدين مع قضم وهمي", category: "الطعام والشراب" },
+            { word: "فاكهة", meaning: "غذاء", emoji: "🍎", description: "عصر اليد كما لو كانت فاكهة", category: "الطعام والشراب" },
+            { word: "حليب", meaning: "شراب", emoji: "🥛", description: "تقليد حركة حلب البقرة", category: "الطعام والشراب" },
+            { word: "قهوة", meaning: "شراب", emoji: "☕", description: "تقليد حركة تحريك القهوة في الفنجان", category: "الطعام والشراب" },
+            
+            // الأعداد
+            { word: "واحد", meaning: "عدد", emoji: "1️⃣", description: "رفع السبابة فقط", category: "الأعداد" },
+            { word: "اثنان", meaning: "عدد", emoji: "2️⃣", description: "رفع السبابة والوسطى", category: "الأعداد" },
+            { word: "ثلاثة", meaning: "عدد", emoji: "3️⃣", description: "رفع السبابة والوسطى والبنصر", category: "الأعداد" },
+            { word: "أربعة", meaning: "عدد", emoji: "4️⃣", description: "رفع جميع الأصابع ما عدا الإبهام", category: "الأعداد" },
+            { word: "خمسة", meaning: "عدد", emoji: "5️⃣", description: "فتح كف اليد بالكامل", category: "الأعداد" },
+            { word: "ستة", meaning: "عدد", emoji: "6️⃣", description: "فتح كف اليد مع ثني الإبهام قليلاً", category: "الأعداد" },
+            { word: "سبعة", meaning: "عدد", emoji: "7️⃣", description: "لمس طرف الإبهام بالسبابة مع فرد الأصابع الأخرى", category: "الأعداد" },
+            { word: "ثمانية", meaning: "عدد", emoji: "8️⃣", description: "فتح السبابة والوسطى مع توجيههما للأعلى", category: "الأعداد" },
+            { word: "تسعة", meaning: "عدد", emoji: "9️⃣", description: "ثني السبابة مع توجيهها للأعلى", category: "الأعداد" },
+            { word: "عشرة", meaning: "عدد", emoji: "🔟", description: "عبور السبابتين معاً", category: "الأعداد" },
+            
+            // الأيام والشهور
+            { word: "السبت", meaning: "يوم", emoji: "📅", description: "الإشارة إلى معصم اليد كما لو كنت تنظر إلى ساعة", category: "الوقت والتاريخ" },
+            { word: "الأحد", meaning: "يوم", emoji: "📅", description: "رفع السبابة وتحريكها في دائرة صغيرة", category: "الوقت والتاريخ" },
+            { word: "الإثنين", meaning: "يوم", emoji: "📅", description: "رفع السبابة والوسطى وتحريكهما معاً", category: "الوقت والتاريخ" },
+            { word: "الثلاثاء", meaning: "يوم", emoji: "📅", description: "رفع ثلاثة أصابع وتحريكها", category: "الوقت والتاريخ" },
+            { word: "الأربعاء", meaning: "يوم", emoji: "📅", description: "رفع أربعة أصابع وتحريكها", category: "الوقت والتاريخ" },
+            { word: "الخميس", meaning: "يوم", emoji: "📅", description: "رفع جميع أصابع اليد وتحريكها", category: "الوقت والتاريخ" },
+            { word: "الجمعة", meaning: "يوم", emoji: "📅", description: "تشكيل دائرة بالإبهام والسبابة وتحريكها", category: "الوقت والتاريخ" },
+            { word: "يناير", meaning: "شهر", emoji: "🗓️", description: "كتابة الرقم 1 في الهواء", category: "الوقت والتاريخ" },
+            { word: "فبراير", meaning: "شهر", emoji: "🗓️", description: "كتابة الرقم 2 في الهواء", category: "الوقت والتاريخ" },
+            
+            // المهن
+            { word: "طبيب", meaning: "مهنة", emoji: "👨‍⚕️", description: "وضع السماعة الطبية وهمياً على الأذن والصدر", category: "المهن" },
+            { word: "مهندس", meaning: "مهنة", emoji: "👨‍💻", description: "تقليد حركة الرسم على لوح", category: "المهن" },
+            { word: "معلم", meaning: "مهنة", emoji: "👨‍🏫", description: "فتح كتاب وهمي وتحريك اليد كما لو كنت تشرح", category: "المهن" },
+            { word: "طالب", meaning: "دارس", emoji: "👨‍🎓", description: "تقليد حركة الكتابة على دفتر", category: "المهن" },
+            { word: "محام", meaning: "مهنة", emoji: "⚖️", description: "تقليد حركة ارتداء رداء المحامي", category: "المهن" },
+            { word: "شرطي", meaning: "مهنة", emoji: "👮", description: "تقليد حركة ارتداء قبعة الشرطة", category: "المهن" },
+            { word: "نجار", meaning: "مهنة", emoji: "🔨", description: "تقليد حركة استخدام المطرقة", category: "المهن" },
+            { word: "طباخ", meaning: "مهنة", emoji: "👨‍🍳", description: "تقليد حركة التقليب في المقلاة", category: "المهن" },
+            
+            // الحيوانات
+            { word: "قطة", meaning: "حيوان", emoji: "🐱", description: "تقليد حركة تنظيف القطة لوجهها بمخالبها", category: "الحيوانات" },
+            { word: "كلب", meaning: "حيوان", emoji: "🐶", description: "اللعب باليد كما لو كنت تداعب كلباً", category: "الحيوانات" },
+            { word: "أسد", meaning: "حيوان", emoji: "🦁", description: "تقليد شكل لبدة الأسد حول الرأس", category: "الحيوانات" },
+            { word: "فيل", meaning: "حيوان", emoji: "🐘", description: "تقليد شكل خرطوم الفيل باليد", category: "الحيوانات" },
+            { word: "طائر", meaning: "حيوان", emoji: "🐦", description: "تقليد حركة رفرفة الطائر بيديك", category: "الحيوانات" },
+            { word: "سمكة", meaning: "حيوان", emoji: "🐟", description: "تقليد حركة سباحة السمكة باليد", category: "الحيوانات" },
+            { word: "حصان", meaning: "حيوان", emoji: "🐴", description: "تقليد شكل أذني الحصان فوق الرأس", category: "الحيوانات" },
+            { word: "بقرة", meaning: "حيوان", emoji: "🐮", description: "تقليد شكل قرون البقرة على الرأس", category: "الحيوانات" },
+            
+            // الطبيعة
+            { word: "شمس", meaning: "نجم", emoji: "☀️", description: "تشكيل دائرة باليدين فوق الرأس", category: "الطبيعة" },
+            { word: "قمر", meaning: "جرم", emoji: "🌙", description: "تشكيل هلال بالإصبعين", category: "الطبيعة" },
+            { word: "نجمة", meaning: "جرم", emoji: "⭐", description: "رسم شكل نجمة في الهواء بالإصبع", category: "الطبيعة" },
+            { word: "شجرة", meaning: "نبات", emoji: "🌳", description: "رفع الذراع مع فتح الأصابع كأغصان الشجرة", category: "الطبيعة" },
+            { word: "زهرة", meaning: "نبات", emoji: "🌺", description: "تقليد شكل زهرة تتفتح باليدين", category: "الطبيعة" },
+            { word: "مطر", meaning: "ظاهرة", emoji: "🌧️", description: "تحريك الأصابع من الأعلى إلى الأسفل كما لو كانت قطرات مطر", category: "الطبيعة" },
+            { word: "ثلج", meaning: "ظاهرة", emoji: "❄️", description: "تحريك اليدين بلطف كما لو كانت رقاقات ثلج تتساقط", category: "الطبيعة" },
+            { word: "رياح", meaning: "ظاهرة", emoji: "💨", description: "تحريك اليدين بشكل متموج كما لو كانت الرياح تهب", category: "الطبيعة" },
+            
+            // الملابس
+            { word: "قميص", meaning: "ملبس", emoji: "👕", description: "الإشارة إلى منطقة الكتفين", category: "الملابس" },
+            { word: "بنطال", meaning: "ملبس", emoji: "👖", description: "الإشارة إلى منطقة الساقين", category: "الملابس" },
+            { word: "حذاء", meaning: "ملبس", emoji: "👞", description: "الطرق باليدين على بعضهما البعض كما لو كانا حذاءين", category: "الملابس" },
+            { word: "قبعة", meaning: "ملبس", emoji: "🧢", description: "التربيت على الرأس كما لو كنت ترتدي قبعة", category: "الملابس" },
+            { word: "نظارة", meaning: "إكسسوار", emoji: "👓", description: "تشكيل دائرة حول العينين بالإصبعين", category: "الملابس" },
+            { word: "ساعة", meaning: "إكسسوار", emoji: "⌚", description: "النقر على معصم اليد كما لو كنت تنظر إلى ساعة", category: "الملابس" },
+            { word: "خاتم", meaning: "إكسسوار", emoji: "💍", description: "لف الإصبع حول البنصر", category: "الملابس" },
+            { word: "سوار", meaning: "إكسسوار", emoji: "📿", description: "لف اليد حول المعصم", category: "الملابس" },
+            
+            // الأفعال
+            { word: "أكل", meaning: "فعل", emoji: "🍽️", description: "تقريب اليد من الفم كما لو كنت تأكل", category: "الأفعال" },
+            { word: "شرب", meaning: "فعل", emoji: "🥤", description: "رفع اليد إلى الفم كما لو كنت تشرب", category: "الأفعال" },
+            { word: "نام", meaning: "فعل", emoji: "😴", description: "وضع كف اليد تحت الرأس كما لو كنت تنام", category: "الأفعال" },
+            { word: "قرأ", meaning: "فعل", emoji: "📖", description: "فتح راحة اليد كما لو كانت كتاباً وتقليب الصفحات", category: "الأفعال" },
+            { word: "كتب", meaning: "فعل", emoji: "✍️", description: "تقليد حركة الكتابة باليد", category: "الأفعال" },
+            { word: "رسم", meaning: "فعل", emoji: "🎨", description: "تحريك اليد كما لو كنت ترسم في الهواء", category: "الأفعال" },
+            { word: "غنى", meaning: "فعل", emoji: "🎤", description: "وضع اليد على الصدر وفتح الفم كما لو كنت تغني", category: "الأفعال" },
+            { word: "رقص", meaning: "فعل", emoji: "💃", description: "تحريك اليدين والجسم بشكل إيقاعي", category: "الأفعال" },
+            { word: "ضحك", meaning: "فعل", emoji: "😄", description: "وضع اليد على البطن والاهتزاز كما لو كنت تضحك", category: "الأفعال" },
+            { word: "بكى", meaning: "فعل", emoji: "😢", description: "تحريك الإصبع تحت العين كما لو كانت دمعة", category: "الأفعال" },
+            { word: "ركض", meaning: "فعل", emoji: "🏃", description: "تحريك الذراعين كما لو كنت تركض", category: "الأفعال" },
+            { word: "سبح", meaning: "فعل", emoji: "🏊", description: "تحريك اليدين كما لو كنت تسبح", category: "الأفعال" },
+            { word: "طار", meaning: "فعل", emoji: "✈️", description: "بسط الذراعين وتحريكهما كما لو كنت طائرة", category: "الأفعال" },
+            { word: "قفز", meaning: "فعل", emoji: "🦘", description: "تحريك اليدين للأعلى كما لو كنت تقفز", category: "الأفعال" },
+            { word: "جلس", meaning: "فعل", emoji: "🪑", description: "تحريك اليدين للأسفل كما لو كنت تجلس", category: "الأفعال" },
+            { word: "وقف", meaning: "فعل", emoji: "🧍", description: "رفع الجسم واليدين كما لو كنت تقف", category: "الأفعال" },
+            { word: "سار", meaning: "فعل", emoji: "🚶", description: "تحريك اليدين بالتناوب كما لو كنت تمشي", category: "الأفعال" },
+            { word: "تكلم", meaning: "فعل", emoji: "🗣️", description: "تحريك الأصابع بالقرب من الفم كما لو كنت تتكلم", category: "الأفعال" },
+            { word: "سمع", meaning: "فعل", emoji: "👂", description: "وضع اليد خلف الأذن كما لو كنت تستمع", category: "الأفعال" },
+            { word: "شاهد", meaning: "فعل", emoji: "👀", description: "تشكيل دائرة حول العين بالإصبعين", category: "الأفعال" },
+            { word: "لمس", meaning: "فعل", emoji: "✋", description: "لمس راحة اليد بالإصبع الآخر", category: "الأفعال" },
+            { word: "شم", meaning: "فعل", emoji: "👃", description: "تمرير اليد تحت الأنف كما لو كنت تشم", category: "الأفعال" },
+            { word: "ذاق", meaning: "فعل", emoji: "👅", description: "لمس اللسان بالإصبع", category: "الأفعال" },
+            { word: "فكر", meaning: "فعل", emoji: "🤔", description: "وضع الإصبع على الصدغ كما لو كنت تفكر", category: "الأفعال" },
+            { word: "علم", meaning: "فعل", emoji: "👨‍🏫", description: "نقل شيء وهمي من يد إلى أخرى", category: "الأفعال" },
+            { word: "تعلم", meaning: "فعل", emoji: "📚", description: "فتح راحة اليد كما لو كانت كتابًا مع حركة العينين", category: "الأفعال" },
+            { word: "نسي", meaning: "فعل", emoji: "🤦", description: "التربيت على الجبهة كما لو أنك تنسى", category: "الأفعال" },
+            { word: "تذكر", meaning: "فعل", emoji: "💡", description: "النقر على الجبهة كما لو أن فكرة خطرت لك", category: "الأفعال" },
+            { word: "فهم", meaning: "فعل", emoji: "👍", description: "الإيماء برأسك مع وضع السبابة على الصدغ", category: "الأفعال" },
+            { word: "ساعد", meaning: "فعل", emoji: "🤝", description: "تقديم يد المساعدة للآخرين", category: "الأفعال" },
+            { word: "أعطى", meaning: "فعل", emoji: "🎁", description: "مد اليد للأمام كما لو كنت تقدم هدية", category: "الأفعال" },
+            { word: "أخذ", meaning: "فعل", emoji: "🤲", description: "سحب اليد نحوك كما لو كنت تأخذ شيئاً", category: "الأفعال" },
+            { word: "فتح", meaning: "فعل", emoji: "🚪", description: "تحريك اليدين كما لو كنت تفتح باباً", category: "الأفعال" },
+            { word: "غلق", meaning: "فعل", emoji: "🚪", description: "تحريك اليدين كما لو كنت تغلق باباً", category: "الأفعال" },
+            { word: "بدأ", meaning: "فعل", emoji: "🚀", description: "رفع السبابة للأعلى مع تحريكها للأمام", category: "الأفعال" },
+            { word: "أنهى", meaning: "فعل", emoji: "🏁", description: "قطع الهواء باليد بشكل أفقي", category: "الأفعال" },
+            { word: "غير", meaning: "فعل", emoji: "🔄", description: "تدوير اليدين حول بعضهما البعض", category: "الأفعال" },
+            { word: "حاول", meaning: "فعل", emoji: "💪", description: "ثني العضلة كما لو أنك تحاول شيئاً صعباً", category: "الأفعال" },
+            { word: "نجح", meaning: "فعل", emoji: "🎉", description: "رفع الذراعين في الهواء كما لو أنك تحتفل", category: "الأفعال" },
+            { word: "فشل", meaning: "فعل", emoji: "😞", description: "هز الرأس مع إنزال اليدين", category: "الأفعال" },
+            { word: "انتظر", meaning: "فعل", emoji: "⏳", description: "النظر إلى الساعة الوهمية على المعصم", category: "الأفعال" },
+            { word: "توقف", meaning: "فعل", emoji: "🛑", description: "رفع راحة اليد للأمام كما لو كنت تطلب التوقف", category: "الأفعال" },
+            { word: "استمر", meaning: "فعل", emoji: "➡️", description: "تحريك اليد للأمام بشكل متواصل", category: "الأفعال" },
+            { word: "ذهب", meaning: "فعل", emoji: "👋", description: "تحريك اليد للأمام كما لو أنك تودع", category: "الأفعال" },
+            { word: "جاء", meaning: "فعل", emoji: "👉", description: "تحريك اليد نحوك كما لو أنك تستدعي", category: "الأفعال" },
+            { word: "عاد", meaning: "فعل", emoji: "↩️", description: "تحريك اليد بشكل دائري والعودة إلى نقطة البداية", category: "الأفعال" },
+            { word: "سافر", meaning: "فعل", emoji: "✈️", description: "تحريك اليد كما لو كانت طائرة تحلق", category: "الأفعال" },
+            { word: "وصل", meaning: "فعل", emoji: "📍", description: "النقر بالإصبع على راحة اليد الأخرى", category: "الأفعال" },
+            { word: "غادر", meaning: "فعل", emoji: "👋", description: "تحريك اليد بعيداً عن الجسم", category: "الأفعال" },
+            { word: "بحث", meaning: "فعل", emoji: "🔍", description: "تشكيل دائرة حول العين بالإصبعين والنظر من خلالها", category: "الأفعال" },
+            { word: "وجد", meaning: "فعل", emoji: "🎯", description: "النقر بالإصبع على راحة اليد الأخرى", category: "الأفعال" },
+            { word: "خسر", meaning: "فعل", emoji: "😞", description: "فتح اليدين كما لو أن شيئاً سقط منهما", category: "الأفعال" },
+            { word: "ربح", meaning: "فعل", emoji: "🏆", description: "رفع الذراعين كما لو أنك تحمل كأساً", category: "الأفعال" },
+            { word: "لعب", meaning: "فعل", emoji: "🎮", description: "تحريك الأصابع كما لو كنت تلعب", category: "الأفعال" },
+            { word: "عمل", meaning: "فعل", emoji: "💼", description: "النقر على الكتف بالإصبع", category: "الأفعال" },
+            { word: "بنى", meaning: "فعل", emoji: "🏗️", description: "تحريك اليدين كما لو كنت تبني جداراً", category: "الأفعال" },
+            { word: "كسر", meaning: "فعل", emoji: "💔", description: "تحريك اليدين كما لو كنت تكسر عصاً", category: "الأفعال" },
+            { word: "صلح", meaning: "فعل", emoji: "🔧", description: "تحريك اليدين كما لو كنت تصلح شيئاً", category: "الأفعال" },
+            { word: "نظف", meaning: "فعل", emoji: "🧹", description: "تحريك اليد كما لو كنت تمسح سطحاً", category: "الأفعال" },
+            { word: "غسل", meaning: "فعل", emoji: "🧽", description: "فرك اليدين ببعضهما كما لو كنت تغسلهما", category: "الأفعال" },
+            { word: "جفف", meaning: "فعل", emoji: "🌞", description: "تحريك اليدين كما لو كنت تنشر غسيلاً", category: "الأفعال" },
+            { word: "طبخ", meaning: "فعل", emoji: "👨‍🍳", description: "تقليد حركة التقليب في المقلاة", category: "الأفعال" },
+            { word: "قدم", meaning: "فعل", emoji: "🍽️", description: "مد اليدين للأمام كما لو كنت تقدم طبقاً", category: "الأفعال" },
+            { word: "اشترى", meaning: "فعل", emoji: "🛒", description: "تقليد حركة دفع النقود", category: "الأفعال" },
+            { word: "باع", meaning: "فعل", emoji: "💰", description: "تقليد حركة أخذ النقود", category: "الأفعال" },
+            { word: "دفع", meaning: "فعل", emoji: "💸", description: "تحريك اليد كما لو كنت تدفع نقوداً", category: "الأفعال" },
+            { word: "أخذ", meaning: "فعل", emoji: "🤲", description: "سحب اليد نحوك كما لو كنت تأخذ شيئاً", category: "الأفعال" },
+            { word: "سأل", meaning: "فعل", emoji: "❓", description: "رفع الحاجبين مع تحريك اليد للأمام", category: "الأفعال" },
+            { word: "أجاب", meaning: "فعل", emoji: "💬", description: "فتح راحة اليد والتحدث منها", category: "الأفعال" },
+            { word: "وعد", meaning: "فعل", emoji: "🤞", description: "عقد الإصبعين كما لو كنت تعد", category: "الأفعال" },
+            { word: "كذب", meaning: "فعل", emoji: "🤥", description: "تمرير الإصبع تحت الأنف", category: "الأفعال" },
+            { word: "قال", meaning: "فعل", emoji: "🗣️", description: "تحريك اليد من الفم إلى الأمام", category: "الأفعال" },
+            { word: "سمع", meaning: "فعل", emoji: "👂", description: "وضع اليد خلف الأذن", category: "الأفعال" },
+            { word: "شاهد", meaning: "فعل", emoji: "👀", description: "تشكيل دائرة حول العين بالإصبعين", category: "الأفعال" },
+            { word: "لمس", meaning: "فعل", emoji: "✋", description: "لمس راحة اليد بالإصبع الآخر", category: "الأفعال" },
+            { word: "شم", meaning: "فعل", emoji: "👃", description: "تمرير اليد تحت الأنف", category: "الأفعال" },
+            { word: "ذاق", meaning: "فعل", emoji: "👅", description: "لمس اللسان بالإصبع", category: "الأفعال" },
+            { word: "شعر", meaning: "فعل", emoji: "❤️", description: "وضع اليد على الصدر", category: "الأفعال" },
+            { word: "عرف", meaning: "فعل", emoji: "🧠", description: "النقر على الجبهة", category: "الأفعال" },
+            { word: "التقى", meaning: "فعل", emoji: "👥", description: "تقريب اليدين من بعضهما البعض", category: "الأفعال" },
+            { word: "ترك", meaning: "فعل", emoji: "👋", description: "تحريك اليد بعيداً عن الجسم", category: "الأفعال" },
+            { word: "عانق", meaning: "فعل", emoji: "🤗", description: "لف الذراعين حول الجسم كما لو أنك تعانق", category: "الأفعال" },
+            { word: "قبل", meaning: "فعل", emoji: "💋", description: "تقبيل ظهر اليد", category: "الأفعال" },
+            { word: "حب", meaning: "فعل", emoji: "❤️", description: "تشكيل قلب باليدين على الصدر", category: "الأفعال" },
+            { word: "كره", meaning: "فعل", emoji: "👎", description: "تحريك اليد بعيداً عن الجسم مع تعبير الرفض", category: "الأفعال" },
+            { word: "غفر", meaning: "فعل", emoji: "🙏", description: "ضم اليدين معاً كما لو كنت تصلي", category: "الأفعال" },
+            { word: "نسي", meaning: "فعل", emoji: "🤦", description: "التربيت على الجبهة", category: "الأفعال" },
+            { word: "تذكر", meaning: "فعل", emoji: "💡", description: "النقر على الجبهة", category: "الأفعال" },
+            { word: "حلم", meaning: "فعل", emoji: "💭", description: "وضع اليد تحت الرأس كما لو كنت تحلم", category: "الأفعال" },
+            { word: "أمن", meaning: "فعل", emoji: "🤲", description: "رفع اليدين إلى السماء", category: "الأفعال" },
+            { word: "خاف", meaning: "فعل", emoji: "😨", description: "وضع اليدين على الخدين مع تفتيح العينين", category: "الأفعال" },
+            { word: "أمّل", meaning: "فعل", emoji: "🌈", description: "تشكيل قوس قزح باليدين", category: "الأفعال" },
+            { word: "رغب", meaning: "فعل", emoji: "🤤", description: "تمرير اليد على البطن", category: "الأفعال" },
+            { word: "قرر", meaning: "فعل", emoji: "✅", description: "النقر بالإصبع على راحة اليد الأخرى", category: "الأفعال" },
+            { word: "اختار", meaning: "فعل", emoji: "👉", description: "الإشارة إلى شيء معين", category: "الأفعال" },
+            { word: "رفض", meaning: "فعل", emoji: "👎", description: "هز الإصبع للرفض", category: "الأفعال" },
+            { word: "وافق", meaning: "فعل", emoji: "👍", description: "رفع الإبهام للأعلى", category: "الأفعال" },
+            { word: "اقترح", meaning: "فعل", emoji: "💡", description: "النقر على الجبهة ثم مد اليد للأمام", category: "الأفعال" },
+            { word: "ناقش", meaning: "فعل", emoji: "💬", description: "تحريك اليدين كما لو كنت تتحدث", category: "الأفعال" },
+            { word: "اتفق", meaning: "فعل", emoji: "🤝", description: "مصافحة اليد", category: "الأفعال" },
+            { word: " اختلف", meaning: "فعل", emoji: "❌", description: "عبور الذراعين على الصدر", category: "الأفعال" },
+            { word: "تحدى", meaning: "فعل", emoji: "🥊", description: "رفع القبضتين كما لو كنت تستعد للقتال", category: "الأفعال" },
+            { word: "تنافس", meaning: "فعل", emoji: "🏆", description: "رفع الذراعين كما لو أنك تفوز", category: "الأفعال" },
+            { word: "فاز", meaning: "فعل", emoji: "🎉", description: "رفع الذراعين في الهواء", category: "الأفعال" },
+            { word: "خسر", meaning: "فعل", emoji: "😞", description: "إنزال الذراعين والرأس", category: "الأفعال" },
+            { word: "لعب", meaning: "فعل", emoji: "🎮", description: "تحريك الأصابع كما لو كنت تلعب", category: "الأفعال" },
+            { word: "استمتع", meaning: "فعل", emoji: "😊", description: "التربيت على الصدر مع ابتسامة", category: "الأفعال" },
+            { word: "ضحك", meaning: "فعل", emoji: "😄", description: "وضع اليد على البطن والاهتزاز", category: "الأفعال" },
+            { word: "بكى", meaning: "فعل", emoji: "😢", description: "تحريك الإصبع تحت العين", category: "الأفعال" },
+            { word: "ابتسم", meaning: "فعل", emoji: "😊", description: "تحريك السبابة على زوايا الفم للأعلى", category: "الأفعال" },
+            { word: "ضحك", meaning: "فعل", emoji: "🤣", description: "الانحناء إلى الأمام مع وضع اليد على البطن", category: "الأفعال" },
+            { word: "تهكم", meaning: "فعل", emoji: "😏", description: "رفع زاوية الفم بإصبع واحد", category: "الأفعال" },
+            { word: "تهكم", meaning: "فعل", emoji: "😼", description: "العبوس مع رفع الحاجب", category: "الأفعال" },
+            { word: "غنى", meaning: "فعل", emoji: "🎤", description: "وضع اليد على الصدر وفتح الفم", category: "الأفعال" },
+            { word: "رقص", meaning: "فعل", emoji: "💃", description: "تحريك اليدين والجسم بشكل إيقاعي", category: "الأفعال" },
+            { word: "صفر", meaning: "فعل", emoji: "🎵", description: "وضع الشفتين كما لو كنت تصفر", category: "الأفعال" },
+            { word: "صاح", meaning: "فعل", emoji: "🗣️", description: "فتح الفم على اتساعه مع وضع اليدين حول الفم", category: "الأفعال" },
+            { word: "همس", meaning: "فعل", emoji: "🔇", description: "تقريب اليد من الفم والتحدث بصوت منخفض", category: "الأفعال" },
+            { word: "تكلم", meaning: "فعل", emoji: "🗣️", description: "تحريك الأصابع بالقرب من الفم", category: "الأفعال" },
+            { word: "قال", meaning: "فعل", emoji: "💬", description: "تحريك اليد من الفم إلى الأمام", category: "الأفعال" },
+            { word: "أخبر", meaning: "فعل", emoji: "👂", description: "تقريب اليد من الأذن ثم تحريكها للأمام", category: "الأفعال" },
+            { word: "سأل", meaning: "فعل", emoji: "❓", description: "رفع الحاجبين مع تحريك اليد للأمام", category: "الأفعال" },
+            { word: "أجاب", meaning: "فعل", emoji: "💬", description: "فتح راحة اليد والتحدث منها", category: "الأفعال" },
+            { word: "اقترح", meaning: "فعل", emoji: "💡", description: "النقر على الجبهة ثم مد اليد للأمام", category: "الأفعال" },
+            { word: "نصح", meaning: "فعل", emoji: "👵", description: "هز الإصبع كما لو كنت تعطي نصيحة", category: "الأفعال" },
+            { word: "حذر", meaning: "فعل", emoji: "⚠️", description: "رفع راحة اليد للأمام كما لو تطلب التوقف", category: "الأفعال" },
+            { word: "هدد", meaning: "فعل", emoji: "👊", description: "رفع القبضة كما لو كنت تهدد", category: "الأفعال" },
+            { word: "وعد", meaning: "فعل", emoji: "🤞", description: "عقد الإصبعين كما لو كنت تعد", category: "الأفعال" },
+            { word: "أقسم", meaning: "فعل", emoji: "📖", description: "رفع اليد اليمنى كما لو كنت تقسم", category: "الأفعال" },
+            { word: "اعتذر", meaning: "فعل", emoji: "🙏", description: "ضم اليدين معًا مع انحناءة بسيطة", category: "الأفعال" },
+            { word: "غفر", meaning: "فعل", emoji: "🤗", description: "فتح الذراعين كما لو أنك تحتضن", category: "الأفعال" },
+            { word: "لعن", meaning: "فعل", emoji: "👹", description: "هز القبضة في الهواء", category: "الأفعال" },
+            { word: "بارك", meaning: "فعل", emoji: "🙌", description: "رفع اليدين إلى السماء", category: "الأفعال" },
+            { word: "صلى", meaning: "فعل", emoji: "🛐", description: "ضم اليدين معًا كما لو كنت تصلي", category: "الأفعال" },
+            { word: "توسل", meaning: "فعل", emoji: "🥺", description: "ضم اليدين معًا مع نظرة توسلية", category: "الأفعال" },
+            { word: "طلب", meaning: "فعل", emoji: "🙋", description: "رفع اليد كما لو كنت تطلب الإذن", category: "الأفعال" },
+            { word: "رفض", meaning: "فعل", emoji: "🙅", description: "عبور الذراعين على الصدر", category: "الأفعال" },
+            { word: "سمح", meaning: "فعل", emoji: "✅", description: "تحريك اليد من الأعلى إلى الأسفل", category: "الأفعال" },
+            { word: "منع", meaning: "فعل", emoji: "❌", description: "عبور الإصبعين بشكل X", category: "الأفعال" },
+            { word: "أمر", meaning: "فعل", emoji: "👮", description: "الإشارة بالإصبع كما لو تعطي أمراً", category: "الأفعال" },
+            { word: "اقترح", meaning: "فعل", emoji: "💡", description: "النقر على الجبهة ثم مد اليد للأمام", category: "الأفعال" },
+            { word: "نظم", meaning: "فعل", emoji: "📊", description: "تحريك اليدين بشكل منظم", category: "الأفعال" },
+            { word: "خطط", meaning: "فعل", emoji: "🗓️", description: "رسم خطوط في الهواء", category: "الأفعال" },
+            { word: "حضر", meaning: "فعل", emoji: "🎪", description: "بناء شيء وهمي باليدين", category: "الأفعال" },
+            { word: "أنشأ", meaning: "فعل", emoji: "🏗️", description: "تحريك اليدين من الأسفل إلى الأعلى", category: "الأفعال" },
+            { word: "أسس", meaning: "فعل", emoji: "⛏️", description: "حفر الأرض وهمياً", category: "الأفعال" },
+            { word: "طور", meaning: "فعل", emoji: "📈", description: "تحريك اليد بشكل تصاعدي", category: "الأفعال" },
+            { word: "حسن", meaning: "فعل", emoji: "✨", description: "فرك اليدين معاً ثم فتحهما", category: "الأفعال" },
+            { word: "غير", meaning: "فعل", emoji: "🔄", description: "تدوير اليدين حول بعضهما البعض", category: "الأفعال" },
+            { word: "عدل", meaning: "فعل", emoji: "⚖️", description: "تحريك اليدين كما لو تزن بين شيئين", category: "الأفعال" },
+            { word: "صحح", meaning: "فعل", emoji: "✏️", description: "تقليد حركة المسح والكتابة", category: "الأفعال" },
+            { word: "أصلح", meaning: "فعل", emoji: "🔧", description: "تحريك اليدين كما لو كنت تصلح شيئاً", category: "الأفعال" },
+            { word: "كسر", meaning: "فعل", emoji: "💔", description: "تحريك اليدين كما لو كنت تكسر عصاً", category: "الأفعال" },
+            { word: "دمر", meaning: "فعل", emoji: "💥", description: "فتح اليدين بشكل مفاجئ", category: "الأفعال" },
+            { word: "بنى", meaning: "فعل", emoji: "🏗️", description: "تحريك اليدين كما لو كنت تبني جداراً", category: "الأفعال" },
+            { word: "شيد", meaning: "فعل", emoji: "🏰", description: "بناء شيء كبير وهمي", category: "الأفعال" },
+            { word: "هدم", meaning: "فعل", emoji: "🏚️", description: "تحريك اليدين كما لو تهدم جداراً", category: "الأفعال" },
+            { word: "حفر", meaning: "فعل", emoji: "⛏️", description: "تقليد حركة الحفر", category: "الأفعال" },
+            { word: "زرع", meaning: "فعل", emoji: "🌱", description: "تقليد حركة زرع البذور", category: "الأفعال" },
+            { word: "نما", meaning: "فعل", emoji: "🌿", description: "تحريك اليد من الأسفل إلى الأعلى", category: "الأفعال" },
+            { word: "حصد", meaning: "فعل", emoji: "🌾", description: "تقليد حركة حصاد النباتات", category: "الأفعال" },
+            { word: "جمع", meaning: "فعل", emoji: "📦", description: "تقليد حركة جمع الأشياء", category: "الأفعال" },
+            { word: "فرز", meaning: "فعل", emoji: "📂", description: "تحريك اليدين كما لو كنت تفرز أوراقاً", category: "الأفعال" },
+            { word: "صنف", meaning: "فعل", emoji: "🏷️", description: "وضع علامات وهمية على الأشياء", category: "الأفعال" },
+            { word: "اختار", meaning: "فعل", emoji: "👉", description: "الإشارة إلى شيء معين", category: "الأفعال" },
+            { word: "رفض", meaning: "فعل", emoji: "👎", description: "هز الإصبع للرفض", category: "الأفعال" },
+            { word: " قبل", meaning: "فعل", emoji: "✅", description: "تحريك اليد من الأعلى إلى الأسفل", category: "الأفعال" },
+            { word: "وافق", meaning: "فعل", emoji: "👍", description: "رفع الإبهام للأعلى", category: "الأفعال" },
+            { word: "اعترض", meaning: "فعل", emoji: "🙅", description: "عبور الذراعين على الصدر", category: "الأفعال" },
+            { word: "عارض", meaning: "فعل", emoji: "✊", description: "رفع القبضة في الهواء", category: "الأفعال" },
+            { word: "دافع", meaning: "فعل", emoji: "🛡️", description: "رفع الذراعين كما لو كنت تدافع عن نفسك", category: "الأفعال" },
+            { word: "هاجم", meaning: "فعل", emoji: "⚔️", description: "تحريك اليدين كما لو كنت تهاجم", category: "الأفعال" },
+            { word: "حارب", meaning: "فعل", emoji: "🥊", description: "رفع القبضتين كما لو كنت تقاتل", category: "الأفعال" },
+            { word: "انتصر", meaning: "فعل", emoji: "🎉", description: "رفع الذراعين في الهواء", category: "الأفعال" },
+            { word: "هزم", meaning: "فعل", emoji: "😞", description: "إنزال الذراعين والرأس", category: "الأفعال" },
+            { word: "استسلم", meaning: "فعل", emoji: "🏳️", description: "رفع اليدين في الهواء", category: "الأفعال" },
+            { word: "هرب", meaning: "فعل", emoji: "🏃", description: "تحريك الذراعين كما لو كنت تركض", category: "الأفعال" },
+            { word: "لاحق", meaning: "فعل", emoji: "👣", description: "تحريك اليدين كما لو كنت تتبع آثار أقدام", category: "الأفعال" },
+            { word: "وجد", meaning: "فعل", emoji: "🎯", description: "النقر بالإصبع على راحة اليد الأخرى", category: "الأفعال" },
+            { word: "اختبأ", meaning: "فعل", emoji: "🕵️", description: "التستر behind the hands", category: "الأفعال" },
+            { word: "بحث", meaning: "فعل", emoji: "🔍", description: "تشكيل دائرة حول العين بالإصبعين", category: "الأفعال" },
+            { word: "اكتشف", meaning: "فعل", emoji: "🔎", description: "تقريب اليد من العين كما لو تبحث", category: "الأفعال" },
+            { word: "اخترع", meaning: "فعل", emoji: "💡", description: "ظهور فكرة suddenly above the head", category: "الأفعال" },
+            { word: "ابتكر", meaning: "فعل", emoji: "🎨", description: "تحريك اليد كما لو كنت ترسم في الهواء", category: "الأفعال" },
+            { word: "صمم", meaning: "فعل", emoji: "📐", description: "رسم خطوط في الهواء", category: "الأفعال" },
+            { word: "أنشأ", meaning: "فعل", emoji: "🏗️", description: "تحريك اليدين من الأسفل إلى الأعلى", category: "الأفعال" },
+            { word: "أنتج", meaning: "فعل", emoji: "🏭", description: "تحريك اليدين كما لو كنت تشغل آلة", category: "الأفعال" },
+            { word: "صنع", meaning: "فعل", emoji: "🔨", description: "تقليد حركة استخدام المطرقة", category: "الأفعال" },
+            { word: "شكل", meaning: "فعل", emoji: "🌀", description: "تحريك اليدين في شكل دائري", category: "الأفعال" },
+            { word: "عدل", meaning: "فعل", emoji: "⚖️", description: "تحريك اليدين كما لو تزن بين شيئين", category: "الأفعال" },
+            { word: "حسن", meaning: "فعل", emoji: "✨", description: "فرك اليدين معاً ثم فتحهما", category: "الأفعال" },
+            { word: "حول", meaning: "فعل", emoji: "🔄", description: "تدوير اليدين حول بعضهما البعض", category: "الأفعال" },
+        ];
+
+        // المتغيرات العامة
+        let currentCategory = "all";
+        let displayedSigns = [];
+        let currentSigns = [];
+        let currentQuiz = null;
+        let currentQuestionIndex = 0;
+        let quizScore = 0;
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // تهيئة القاموس
+            initDictionary();
+            
+            // تهيئة الأدوات
+            initTools();
+            
+            // تهيئة القائمة المتحركة
+            initMobileMenu();
+            
+            // تهيئة نموذج الاتصال
+            initContactForm();
+            
+            // عرض العلامات الأولى
+            displaySigns();
+        });
+
+        // تهيئة القاموس
+        function initDictionary() {
+            // استخراج الفئات الفريدة
+            const categories = [...new Set(signsDictionary.map(sign => sign.category))];
+            
+            // إضافة أزرار الفلاتر
+            const filterButtons = document.getElementById('filterButtons');
+            filterButtons.innerHTML = '<button class="filter-btn active" data-category="all">الكل</button>';
+            
+            categories.forEach(category => {
+                filterButtons.innerHTML += `<button class="filter-btn" data-category="${category}">${category}</button>`;
+            });
+            
+            // إضافة أحداث النقر لأزرار الفلاتر
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategory = this.getAttribute('data-category');
+                    filterSigns();
+                });
+            });
+            
+            // إضافة حدث البحث
+            document.getElementById('searchInput').addEventListener('input', searchDictionary);
+            
+            // تعيين العلامات الحالية
+            currentSigns = [...signsDictionary];
+        }
+
+        // تصفية العلامات حسب الفئة
+        function filterSigns() {
+            if (currentCategory === "all") {
+                currentSigns = [...signsDictionary];
+            } else {
+                currentSigns = signsDictionary.filter(sign => sign.category === currentCategory);
+            }
+            displayedSigns = [];
+            displaySigns();
+        }
+
+        // البحث في القاموس
+        function searchDictionary() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (searchTerm.trim() === '') {
+                filterSigns();
+                return;
+            }
+            
+            currentSigns = signsDictionary.filter(sign => 
+                sign.word.toLowerCase().includes(searchTerm) || 
+                sign.meaning.toLowerCase().includes(searchTerm) ||
+                sign.description.toLowerCase().includes(searchTerm)
+            );
+            
+            displayedSigns = [];
+            displaySigns();
+        }
+
+        // عرض العلامات
+        function displaySigns() {
+            const signsContainer = document.getElementById('signsContainer');
+            const signsToShow = currentSigns.slice(displayedSigns.length, displayedSigns.length + 9);
+            
+            if (signsToShow.length === 0) {
+                document.querySelector('.load-more').style.display = 'none';
+                return;
+            }
+            
+            signsToShow.forEach(sign => {
+                const signCard = document.createElement('div');
+                signCard.className = 'sign-card';
+                signCard.innerHTML = `
+                    <div class="sign-image">
+                        <span>${sign.emoji}</span>
+                    </div>
+                    <div class="sign-info">
+                        <h4>${sign.word}</h4>
+                        <p><strong>المعنى:</strong> ${sign.meaning}</p>
+                        <p><strong>الوصف:</strong> ${sign.description}</p>
+                        <span class="sign-category">${sign.category}</span>
+                        <div class="sign-actions">
+                            <button class="sign-btn" onclick="playSign('${sign.word}')">
+                                <i class="fas fa-play"></i> تشغيل
+                            </button>
+                            <button class="sign-btn" onclick="addToFavorites('${sign.word}')">
+                                <i class="fas fa-heart"></i> حفظ
+                            </button>
+                        </div>
+                    </div>
+                `;
+                signsContainer.appendChild(signCard);
+                displayedSigns.push(sign);
+            });
+            
+            document.querySelector('.load-more').style.display = 'block';
+        }
+
+        // تحميل المزيد من العلامات
+        function loadMoreSigns() {
+            displaySigns();
+        }
+
+        // تشغيل الإشارة (محاكاة)
+        function playSign(word) {
+            const sign = signsDictionary.find(s => s.word === word);
+            if (sign) {
+                alert(`تشغيل إشارة "${sign.word}": ${sign.description}`);
+                // في التطبيق الفعلي، سيتم عرض فيديو أو رسوم متحركة هنا
+            }
+        }
+
+        // إضافة إلى المفضلة
+        function addToFavorites(word) {
+            // في التطبيق الفعلي، سيتم حفظ هذا في localStorage أو قاعدة البيانات
+            alert(`تمت إضافة "${word}" إلى المفضلة`);
+        }
+
+        // تهيئة الأدوات
+        function initTools() {
+            // ملء قائمة الكلمات في أداة مولد الإشارات
+            const wordSelect = document.getElementById('wordSelect');
+            signsDictionary.forEach(sign => {
+                const option = document.createElement('option');
+                option.value = sign.word;
+                option.textContent = sign.word;
+                wordSelect.appendChild(option);
+            });
+            
+            // تهيئة الاختبار
+            initQuiz();
+        }
+
+        // ترجمة النص إلى إشارة
+        function translateText() {
+            const textInput = document.getElementById('textInput').value.trim();
+            const resultBox = document.getElementById('translationResult');
+            
+            if (textInput === '') {
+                resultBox.innerHTML = '<p>الرجاء إدخال نص للترجمة</p>';
+                return;
+            }
+            
+            // تقسيم النص إلى كلمات
+            const words = textInput.split(' ');
+            let translationHTML = '<div class="translation-result">';
+            
+            words.forEach(word => {
+                const sign = signsDictionary.find(s => s.word === word);
+                if (sign) {
+                    translationHTML += `
+                        <div class="translated-word">
+                            <span class="word-emoji">${sign.emoji}</span>
+                            <span class="word-text">${sign.word}</span>
+                        </div>
+                    `;
+                } else {
+                    translationHTML += `
+                        <div class="translated-word unknown">
+                            <span class="word-text">${word}</span>
+                            <span class="word-note">(غير معروف)</span>
+                        </div>
+                    `;
+                }
+            });
+            
+            translationHTML += '</div>';
+            resultBox.innerHTML = translationHTML;
+        }
+
+        // مسح النص
+        function clearText() {
+            document.getElementById('textInput').value = '';
+            document.getElementById('translationResult').innerHTML = '<p>ستظهر الترجمة هنا...</p>';
+        }
+
+        // عرض الإشارة
+        function showSign() {
+            const selectedWord = document.getElementById('wordSelect').value;
+            const sign = signsDictionary.find(s => s.word === selectedWord);
+            
+            if (sign) {
+                document.getElementById('signDisplay').textContent = sign.emoji;
+                document.getElementById('signDescription').textContent = `إشارة "${sign.word}": ${sign.description}`;
+            }
+        }
+
+        // تهيئة الاختبار
+        function initQuiz() {
+            currentQuiz = generateQuiz();
+            displayQuizQuestion();
+        }
+
+        // إنشاء اختبار
+        function generateQuiz() {
+            // اختيار 5 كلمات عشوائية للاختبار
+            const quizWords = [];
+            const usedIndices = new Set();
+            
+            while (quizWords.length < 5 && quizWords.length < signsDictionary.length) {
+                const randomIndex = Math.floor(Math.random() * signsDictionary.length);
+                if (!usedIndices.has(randomIndex)) {
+                    quizWords.push(signsDictionary[randomIndex]);
+                    usedIndices.add(randomIndex);
+                }
+            }
+            
+            // إنشاء أسئلة الاختبار
+            const quiz = quizWords.map(word => {
+                // إنشاء خيارات متعددة (الإجابة الصحيحة + 3 إجابات خاطئة)
+                const options = [word.meaning];
+                const usedMeanings = new Set([word.meaning]);
+                
+                while (options.length < 4) {
+                    const randomSign = signsDictionary[Math.floor(Math.random() * signsDictionary.length)];
+                    if (!usedMeanings.has(randomSign.meaning)) {
+                        options.push(randomSign.meaning);
+                        usedMeanings.add(randomSign.meaning);
+                    }
+                }
+                
+                // خلط الخيارات
+                for (let i = options.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [options[i], options[j]] = [options[j], options[i]];
+                }
+                
+                return {
+                    word: word.word,
+                    emoji: word.emoji,
+                    correctAnswer: word.meaning,
+                    options: options
+                };
+            });
+            
+            return quiz;
+        }
+
+        // عرض سؤال الاختبار
+        function displayQuizQuestion() {
+            if (!currentQuiz || currentQuestionIndex >= currentQuiz.length) {
+                showQuizResults();
+                return;
+            }
+            
+            const question = currentQuiz[currentQuestionIndex];
+            const quizContainer = document.getElementById('quizContainer');
+            
+            quizContainer.innerHTML = `
+                <div class="quiz-question">
+                    <div class="sign-display">${question.emoji}</div>
+                    <p>ما معنى هذه الإشارة؟</p>
+                </div>
+                <div class="quiz-options">
+                    ${question.options.map((option, index) => `
+                        <div class="quiz-option" data-answer="${option}">
+                            ${option}
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="quiz-result" id="quizResult"></div>
+            `;
+            
+            // إضافة أحداث النقر للخيارات
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    checkAnswer(this.getAttribute('data-answer'));
+                });
+            });
+        }
+
+        // التحقق من الإجابة
+        function checkAnswer(selectedAnswer) {
+            const question = currentQuiz[currentQuestionIndex];
+            const options = document.querySelectorAll('.quiz-option');
+            const resultElement = document.getElementById('quizResult');
+            
+            options.forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+                if (option.getAttribute('data-answer') === question.correctAnswer) {
+                    option.classList.add('correct');
+                } else if (option.getAttribute('data-answer') === selectedAnswer && selectedAnswer !== question.correctAnswer) {
+                    option.classList.add('incorrect');
+                }
+                option.style.pointerEvents = 'none';
+            });
+            
+            if (selectedAnswer === question.correctAnswer) {
+                quizScore++;
+                resultElement.innerHTML = '<p style="color: var(--success)">✓ إجابة صحيحة!</p>';
+            } else {
+                resultElement.innerHTML = `<p style="color: var(--danger)">✗ الإجابة الصحيحة: ${question.correctAnswer}</p>`;
+            }
+            
+            // الانتقال إلى السؤال التالي بعد تأخير
+            setTimeout(() => {
+                currentQuestionIndex++;
+                displayQuizQuestion();
+            }, 2000);
+        }
+
+        // عرض نتائج الاختبار
+        function showQuizResults() {
+            const quizContainer = document.getElementById('quizContainer');
+            const percentage = (quizScore / currentQuiz.length) * 100;
+            
+            quizContainer.innerHTML = `
+                <div class="quiz-result">
+                    <h3>نتيجة الاختبار</h3>
+                    <div class="score-display">
+                        <p>لقد حصلت على ${quizScore} من ${currentQuiz.length}</p>
+                        <p>نسبة النجاح: ${percentage.toFixed(1)}%</p>
+                    </div>
+                    <button class="btn btn-large" onclick="restartQuiz()">إعادة الاختبار</button>
+                </div>
+            `;
+        }
+
+        // إعادة بدء الاختبار
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            quizScore = 0;
+            initQuiz();
+        }
+
+        // تهيئة القائمة المتحركة
+        function initMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const navMenu = document.getElementById('navMenu');
+            
+            mobileMenu.addEventListener('click', function() {
+                navMenu.classList.toggle('show');
+                this.innerHTML = navMenu.classList.contains('show') ? 
+                    '<i class="fas fa-times"></i>' : 
+                    '<i class="fas fa-bars"></i>';
+            });
+            
+            // إغلاق القائمة عند النقر على رابط
+            document.querySelectorAll('#navMenu a').forEach(link => {
+                link.addEventListener('click', function() {
+                    navMenu.classList.remove('show');
+                    mobileMenu.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+        }
+
+        // تهيئة نموذج الاتصال
+        function initContactForm() {
+            const contactForm = document.getElementById('contactForm');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // في التطبيق الفعلي، سيتم إرسال البيانات إلى الخادم
+                alert('تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.');
+                contactForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>

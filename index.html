@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة تعلم للصم وضعاف السمع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #00c6ff;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      margin: 60px 0 40px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #ccc;
+    }
+
+    /* CARD GRID */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      padding: 40px 10%;
+      animation: fadeUp 1s ease;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      border-color: #00c6ff;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+    }
+
+    .card h3 {
+      padding: 20px;
+      font-size: 1.4rem;
+    }
+
+    .card p {
+      padding: 0 20px 20px;
+      color: #ccc;
+      font-size: 1rem;
+    }
+
+    /* Floating Button */
+    .theme-toggle {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #00c6ff;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+
+    .theme-toggle:hover {
+      transform: rotate(180deg);
+    }
+
+    /* Dark mode */
+    body.dark {
+      background: linear-gradient(135deg, #1c1c1c, #2b2b2b);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeUp {
+      from {opacity: 0; transform: translateY(50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(255,255,255,0.05);
+      border-top: 1px solid rgba(255,255,255,0.2);
+      margin-top: 50px;
+      color: #ccc;
+    }
+
+    footer a {
+      color: #00c6ff;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>منصة تعلم</h1>
+    <!-- <nav>
+      <a href="#">الرئيسية</a>
+      <a href="#">الدروس</a>
+      <a href="#">القاموس</a>
+      <a href="#">الإختبارات</a>
+      <a href="#">تواصل معنا</a>
+    </nav> -->
+  </header>
+
+  <section class="hero">
+    <h2>مرحبا بكم في منصة تعلم للصم وضعاف السمع</h2>
+    <p>تعلم بطريقة تفاعلية، مبسطة، وسهلة الوصول للجميع</p>
+  </section>
+
+  <section class="card-grid">
+    <div class="card">
+      <a href="الحاسب الالي.html"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_LnXBOa6TQM0GML0gt0mDDNNq3MjSWJQ6ksxbDucBfKjxE9Cmd0-615yXx7zGFM4UKZQ&usqp=CAU" alt="منهج الكمبيوتر"></a>
+      <h3>منهج الكمبيوتر و تكنولوجيا المعلومات</h3>
+      <p>تعرف على دروس التكنولوجيا بأسلوب مبسط وسهل.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn.jumla.mada.org.qa/data/wp-content/uploads/2021/04/jumla-logo.png" alt="القاموس الإشاري">
+      <h3>القاموس الإشاري</h3>
+      <p>تعلم لغة الإشارة بطريقة تفاعلية ومرئية.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzWHIC7xWx_W92oF-23ML46Kqc9E9lEBv45g&s" alt="الإمتحانات">
+      <h3>من نحن</h3>
+      <p>اختبر نفسك بعد كل درس وتابع تقدمك.</p>
+    </div>
+  </section>
+
+  <button class="theme-toggle" title="تبديل الوضع">🌙</button>
+
+  <footer>
+    <p>© 2025 منصة تعلم. جميع الحقوق محفوظة. | <a href="#">سياسة الخصوصية</a> | <a href="#">الشروط</a></p>
+  </footer>
+
+  <script>
+    // 🌙 Theme Toggle
+    const toggleButton = document.querySelector('.theme-toggle');
+    toggleButton.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      toggleButton.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    });
+
+    // ✨ Scroll Animation
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach(card => {
+      card.style.opacity = 0;
+      card.style.transform = 'translateY(50px)';
+      card.style.transition = 'all 0.6s ease';
+      observer.observe(card);
+    });
+
+    // 🎉 Small animation for title
+    window.addEventListener('load', () => {
+      const title = document.querySelector('header h1');
+      title.style.transition = 'transform 0.8s ease';
+      title.style.transform = 'scale(1.1)';
+      setTimeout(() => title.style.transform = 'scale(1)', 800);
+    });
+  </script>
+</body>
+</html>
